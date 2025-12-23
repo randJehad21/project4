@@ -1,0 +1,189 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>{% block title %}Social Network{% endblock %}</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link href="{% static 'network/styles.css' %}" rel="stylesheet">
+
+  <style>
+body {
+    background-color: #f0f2f5;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    color: #333;
+}
+
+.navbar {
+    background-color: #1e90ff;
+}
+
+.navbar .navbar-brand {
+    color: #d89090;
+    font-weight: 700;
+}
+
+.navbar .nav-link {
+    color: #d89090 !important;
+}
+
+.navbar .nav-link:hover {
+    color: #689ad0 !important;
+}
+
+.container {
+    max-width: 700px;
+    margin-top: 20px;
+}
+
+.card {
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    margin-bottom: 15px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.new-post textarea {
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    font-size: 1rem;
+}
+
+.new-post button {
+    border-radius: 25px;
+    background-color: #1e90ff;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s;
+}
+
+.new-post button:hover {
+    background-color: #0b65c2;
+}
+
+.username {
+    font-weight: 600;
+    color: #1e90ff;
+    text-decoration: none;
+}
+
+.username:hover {
+    color: #0b65c2;
+    text-decoration: underline;
+}
+
+.timestamp {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.post-content {
+    font-size: 1rem;
+    margin: 10px 0;
+}
+
+.action-btn {
+    border-radius: 20px;
+    font-size: 0.85rem;
+    padding: 3px 10px;
+}
+
+.like-btn {
+    background-color: #ff4757;
+    color: #fff;
+    border: none;
+}
+
+.like-btn:hover {
+    background-color: #e84118;
+}
+
+.edit-btn {
+    background-color: #ffa502;
+    color: #fff;
+    border: none;
+}
+
+.edit-btn:hover {
+    background-color: #e58e26;
+}
+
+.follow-btn {
+    border-radius: 25px;
+    padding: 5px 20px;
+    font-weight: 500;
+}
+
+.follow-btn:hover {
+    opacity: 0.9;
+}
+
+.card.text-center {
+    background-color: #ffffff;
+    border: none;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    transition: 0.3s;
+}
+button {
+    transition: 0.3s;
+}
+
+</style>
+
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="#">Network</a>
+
+        <div>
+            <ul class="navbar-nav mr-auto">
+                {% if user.is_authenticated %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'profile' user.username %}">
+                        <strong>{{ user.username }}</strong>
+                    </a>
+                </li>
+                {% endif %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'index' %}">All Posts</a>
+                </li>
+                {% if user.is_authenticated %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'following' %}">Following</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'logout' %}">Log Out</a>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'login' %}">Log In</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'register' %}">Register</a>
+                </li>
+                {% endif %}
+
+            </ul>
+        </div>
+    </nav>
+
+    <div class="body">
+        {% block body %}
+        {% endblock %}
+    </div>
+</body>
+
+</html>
